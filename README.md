@@ -6,7 +6,7 @@
 [![VERVE-Binary](https://img.shields.io/badge/VERVE--Binary-coming%20soon-lightgrey.svg)](#)
 [![Training Data](https://img.shields.io/badge/HuggingFace-Training%20Data-FFD700?logo=huggingface&logoColor=yellow)](https://huggingface.co/datasets/xiaorui638/VERVE-Data)
 
-**Authors:** [Rui Xiao](https://www.eml-munich.de/people/rui-xiao)\*, [Yiran Huang](https://www.eml-munich.de/people/yiran-huang)\*, [Stephan Alaniz](https://www.eml-munich.de/people/stephan-alaniz)†, [Zeynep Akata](https://www.eml-munich.de/people/zeynep-akata)†
+**Authors:** [Rui Xiao](https://sean-xr.github.io/)\*, [Yiran Huang](https://yiranhuangirene.github.io/)\*, [Stephan Alaniz](https://salaniz.me/)†, [Zeynep Akata](https://www.eml-munich.de/people/zeynep-akata)†
 
 \* equal contribution, † equal advising
 
