@@ -1,9 +1,46 @@
 # VERVE: Verified Visual Search
+[![Project Page](https://img.shields.io/badge/Project-Page-4B8BBE.svg)](https://sean-xr.github.io/verve_project/)
+[![Paper](https://img.shields.io/badge/Paper-PDF-B31B1B.svg)](https://sean-xr.github.io/verve_project/static/verve_paper.pdf)
+[![Models](https://img.shields.io/badge/HuggingFace-Models-FFD700?logo=huggingface&logoColor=yellow)](https://huggingface.co/collections/xiaorui638/verve-models)
+[![VERVE-MCQ](https://img.shields.io/badge/HuggingFace-VERVE--MCQ-FFD700?logo=huggingface&logoColor=yellow)](https://huggingface.co/datasets/xiaorui638/VERVE-MCQ)
+[![VERVE-Binary](https://img.shields.io/badge/VERVE--Binary-coming%20soon-lightgrey.svg)](#)
+[![Training Data](https://img.shields.io/badge/HuggingFace-Training%20Data-FFD700?logo=huggingface&logoColor=yellow)](https://huggingface.co/datasets/xiaorui638/VERVE-Data)
 
-Code for **VERVE: Verified Visual Search**.
+**Authors:** [Rui Xiao](https://www.eml-munich.de/people/rui-xiao)\*, [Yiran Huang](https://www.eml-munich.de/people/yiran-huang)\*, [Stephan Alaniz](https://www.eml-munich.de/people/stephan-alaniz)†, [Zeynep Akata](https://www.eml-munich.de/people/zeynep-akata)†
 
-- Models: https://huggingface.co/collections/xiaorui638/verve-models
-- Training data: https://huggingface.co/datasets/xiaorui638/VERVE-Data
+\* equal contribution, † equal advising
+
+## News
+- **[2026-11]** ⭐️ Training code, models, the VERVE-MCQ benchmark and training data released.
+
+![](assets/verve_teaser.webp "VERVE overview")
+
+## Abstract
+Recent visual search methods improve perception in high-resolution images, but these gains can come at a cost: reduced ability to recognize when no target satisfies the query (hallucination). We introduce Verified Visual Search (**VERVE**), a framework for measuring and mitigating this perception-hallucination trade-off. Our **VERVE-MCQ** benchmark pairs positive visual search queries with minimally edited negative counterparts for which no matching target exists, testing both target identification and query verification. We find that state-of-the-art visual search methods surprisingly underperform their own base models on VERVE-MCQ. To diagnose the root cause, **VERVE-Binary** simplifies the queries into a yes/no task. Yet the failure persists for open methods, indicating a broader loss of discriminativeness. To tackle this, we propose **VERVE-Train**, a GRPO-based method that trains models to verify rather than assume target existence, adding negative queries (*plain* mode) and further on-policy self-verification rewards (*OPSV* mode). Notably, our trained Qwen3.5-9B surpasses Gemini-3.7-Flash by 13.8% on VERVE-MCQ. Crucially, VERVE-Train effectively reduces hallucinations across six benchmarks and remains competitive on eight perception benchmarks. Furthermore, these improvements broadly extend to seven external benchmarks across tasks, domains, and modalities.
+
+## Methodology
+We refer to our [project page](https://sean-xr.github.io/verve_project/), where we walk you through our paper.
+
+![](assets/verve_mcq_examples.webp "VERVE-MCQ qualitative examples")
+
+![](assets/Training_Data_Construction.webp "Training data construction and reward design")
+
+## Models
+
+All checkpoints are in the [VERVE-Models](https://huggingface.co/collections/xiaorui638/verve-models) collection. Paired accuracy on VERVE-MCQ, and average scores on eight perception and six hallucination benchmarks:
+
+| **Checkpoint** | **Backbone** | **Mode** | **VERVE-MCQ** | **Perception** | **Hallucination** |
+|---|---|---|---|---|---|
+| [VERVE-9B-plain](https://huggingface.co/xiaorui638/VERVE-9B-plain) | Qwen3.5-9B | plain | 49.7 | 71.5 | 84.1 |
+| [VERVE-9B-opsv](https://huggingface.co/xiaorui638/VERVE-9B-opsv) | Qwen3.5-9B | OPSV | 55.3 | 71.1 | 82.9 |
+| [VERVE-8B-plain](https://huggingface.co/xiaorui638/VERVE-8B-plain) | Qwen3-VL-8B | plain | 41.8 | 65.8 | 80.8 |
+| [VERVE-8B-opsv](https://huggingface.co/xiaorui638/VERVE-8B-opsv) | Qwen3-VL-8B | OPSV | 42.2 | 67.2 | 80.8 |
+| [VERVE-7B-plain](https://huggingface.co/xiaorui638/VERVE-7B-plain) | Qwen2.5-VL-7B | plain | 33.5 | 60.8 | 75.9 |
+| [VERVE-7B-opsv](https://huggingface.co/xiaorui638/VERVE-7B-opsv) | Qwen2.5-VL-7B | OPSV | 40.8 | 60.2 | 75.1 |
+| [VERVE-MiMo-7B-plain](https://huggingface.co/xiaorui638/VERVE-MiMo-7B-plain) | MiMo-VL-7B | plain | 41.2 | 63.2 | 79.4 |
+| [VERVE-MiMo-7B-opsv](https://huggingface.co/xiaorui638/VERVE-MiMo-7B-opsv) | MiMo-VL-7B | OPSV | 45.0 | 63.7 | 77.7 |
+
+For reference, Gemini-3.7-Flash scores 41.5 on VERVE-MCQ. Full results are in the [paper](https://sean-xr.github.io/verve_project/static/verve_paper.pdf).
 
 ## Training
 
@@ -73,3 +110,13 @@ For Qwen3.5, also run `python scripts/fix_qwen35_merged_keys.py --hf_dir <...>/a
 
 Built on [EasyR1](https://github.com/hiyouga/EasyR1) and [veRL](https://github.com/volcengine/verl); the
 training recipe starts from [Zooming without Zooming](https://github.com/inclusionAI/Zooming-without-Zooming).
+
+## Citation
+```bibtex
+@article{xiao2026verve,
+  title   = {VERVE: Verified Visual Search},
+  author  = {Xiao, Rui and Huang, Yiran and Alaniz, Stephan and Akata, Zeynep},
+  journal = {arXiv preprint},
+  year    = {2026}
+}
+```
