@@ -1,6 +1,6 @@
 # VERVE: Verified Visual Search
 [![Project Page](https://img.shields.io/badge/Project-Page-4B8BBE.svg)](https://sean-xr.github.io/verve_project/)
-[![Paper](https://img.shields.io/badge/Paper-PDF-B31B1B.svg)](https://sean-xr.github.io/verve_project/static/verve_paper.pdf)
+[![Paper](https://img.shields.io/badge/Paper-PDF-B31B1B.svg)](https://arxiv.org/pdf/2612.00589v1)
 [![Models](https://img.shields.io/badge/HuggingFace-Models-FFD700?logo=huggingface&logoColor=yellow)](https://huggingface.co/collections/xiaorui638/verve-models)
 [![VERVE-MCQ](https://img.shields.io/badge/HuggingFace-VERVE--MCQ-FFD700?logo=huggingface&logoColor=yellow)](https://huggingface.co/datasets/xiaorui638/VERVE-MCQ)
 [![VERVE-Binary](https://img.shields.io/badge/VERVE--Binary-coming%20soon-lightgrey.svg)](#)
@@ -40,7 +40,7 @@ All checkpoints are in the [VERVE-Models](https://huggingface.co/collections/xia
 | [VERVE-MiMo-7B-plain](https://huggingface.co/xiaorui638/VERVE-MiMo-7B-plain) | MiMo-VL-7B | plain | 41.2 | 63.2 | 79.4 |
 | [VERVE-MiMo-7B-opsv](https://huggingface.co/xiaorui638/VERVE-MiMo-7B-opsv) | MiMo-VL-7B | OPSV | 45.0 | 63.7 | 77.7 |
 
-For reference, Gemini-3.7-Flash scores 41.5 on VERVE-MCQ. Full results are in the [paper](https://sean-xr.github.io/verve_project/static/verve_paper.pdf).
+For reference, Gemini-3.7-Flash scores 41.5 on VERVE-MCQ. Full results are in the [paper](https://arxiv.org/pdf/2612.00589v1).
 
 ## Training
 
