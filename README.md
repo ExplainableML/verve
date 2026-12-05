@@ -94,9 +94,8 @@ Use `train_s57_plain.parquet` with `MODE=plain`. The shared cluster logic (Ray c
 resume across the walltime limit) is in `train_common.sh`; every hyperparameter is a config override there
 or in `examples/perception_config.yaml`.
 
-`ANNEAL="START END"` (OPSV only) retires the verification terms of the reward linearly between the two
-steps, so training ends on the plain accuracy reward. It defaults to `"40 80"` for `qwen35` and is off for
-the other backbones, which matches the released checkpoints.
+`ANNEAL="START END"` (OPSV only) is only set for qwen35-opsv training. We noticed that qwen35 quickly picks up the self-verification skills at the early stage of training, so we want it to focus on the correctness more at the later stage of the training (as explained in the paper). It defaults to `"40 80"` for `qwen35` and is off for
+the other backbones.
 
 ### Merging a checkpoint
 
