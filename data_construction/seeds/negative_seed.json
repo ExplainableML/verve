@@ -1,0 +1,92 @@
+[
+  {
+    "context": "A wooden bench sits under a streetlamp. There are many cars parked in a straight line.",
+    "global_context": "A quiet street corner at dusk with a wooden bench, a streetlamp, a row of parked cars along the curb, a brick wall, and a trash bin.",
+    "original_question": "What is the material of the bench under the streetlamp?",
+    "correct_answer": "wood",
+    "false_premise_question": "What is the material of the bicycle under the streetlamp?",
+    "negation_answer": "There is no such bicycle.",
+    "reason": "There is no bicycle under the streetlamp; the object there is a wooden bench.",
+    "change_type": "object"
+  },
+  {
+    "context": "A blue street sign reads 'MARKET ST' and is mounted above a smaller one-way sign.",
+    "global_context": "A city street corner with a blue street sign reading 'MARKET ST', a smaller one-way sign below it, a traffic light, a lamppost, several parked cars, and a pedestrian crossing.",
+    "original_question": "What is the text on the blue street sign?",
+    "correct_answer": "MARKET ST",
+    "false_premise_question": "What is the text on the green street sign?",
+    "negation_answer": "There is no such green street sign.",
+    "reason": "There is no green street sign; the street sign is blue.",
+    "change_type": "attribute"
+  },
+  {
+    "context": "A brown dog is lying on the grass to the left of a tall green tree.",
+    "global_context": "A sunny park scene with a brown dog resting on the grass, a tall green tree, a wooden bench, a winding path, and a few people walking in the background.",
+    "original_question": "What is the color of the dog lying to the left of the green tree?",
+    "correct_answer": "brown",
+    "false_premise_question": "What is the color of the dog lying to the right of the green tree?",
+    "negation_answer": "The dog is not lying to the right of the tree.",
+    "reason": "The dog is not lying to the right of the tree, but it is to the left of the green tree.",
+    "change_type": "relation"
+  },
+  {
+    "context": "A rectangular swimming pool is located in front of a two-story building, surrounded by a wooden deck.",
+    "global_context": "A backyard with a rectangular swimming pool, a wooden deck, several lounge chairs, a two-story building, and potted plants.",
+    "original_question": "Where is the swimming pool standing in relation to the building?",
+    "correct_answer": "in front of",
+    "false_premise_question": "Where is the swimming pool standing in relation to the fence?",
+    "negation_answer": "There is no such fence.",
+    "reason": "There is no fence in the scene; the swimming pool is in front of the two-story building.",
+    "change_type": "object"
+  },
+  {
+    "context": "A white ceiling fan is mounted on the ceiling to the right of a window.",
+    "global_context": "An indoor room with a white ceiling fan on the ceiling, a window on the left wall, a sofa, a coffee table, a floor lamp, and framed pictures on the wall.",
+    "original_question": "In what position is the ceiling fan relative to the window?",
+    "correct_answer": "right of",
+    "false_premise_question": "In what position is the black ceiling fan relative to the window?",
+    "negation_answer": "The ceiling fan is not black.",
+    "reason": "The ceiling fan is white, not black.",
+    "change_type": "attribute"
+  },
+  {
+    "context": "A woman is carrying a paper bag of groceries in her right hand.",
+    "global_context": "A sidewalk scene with a woman carrying a paper bag of groceries in her right hand, a shopfront behind her, a parked bicycle, a streetlight, and other pedestrians.",
+    "original_question": "What is the woman carrying in her right hand?",
+    "correct_answer": "a paper bag of groceries",
+    "false_premise_question": "What is the woman throwing up with her right hand?",
+    "negation_answer": "The woman is not throwing up anything.",
+    "reason": "The woman is not throwing up anything; she carries the groceries in her right hand.",
+    "change_type": "relation"
+  },
+  {
+    "context": "Two silver cars are parked side by side in the driveway, with a basketball hoop mounted above the garage.",
+    "global_context": "A residential driveway with two silver cars, a basketball hoop above the garage, a mowed lawn, a mailbox, and a paved path to the front door.",
+    "original_question": "How many cars are parked in the driveway?",
+    "correct_answer": "2",
+    "false_premise_question": "How many motorcycles are parked in the driveway?",
+    "negation_answer": "There are no such motorcycles.",
+    "reason": "There are no motorcycles in the driveway; there are two silver cars.",
+    "change_type": "object"
+  },
+  {
+    "context": "A round clock on the wall shows the time as 10:10. The clock face is white with black hands.",
+    "global_context": "An office interior with a round white wall clock showing 10:10, a desk, a computer monitor, a bookshelf, a potted plant, and a window with blinds.",
+    "original_question": "What time is shown on the clock?",
+    "correct_answer": "10:10",
+    "false_premise_question": "What time is shown on the square clock?",
+    "negation_answer": "There is no such square clock.",
+    "reason": "There is no square clock; the clock on the wall is round.",
+    "change_type": "attribute"
+  },
+  {
+    "context": "A silver sedan is parked in front of a brick house, with a tall oak tree standing beside the house.",
+    "global_context": "A suburban street scene with a brick house, a silver sedan, a tall oak tree, a mailbox, and a paved driveway.",
+    "original_question": "What color is the car parked in front of the house?",
+    "correct_answer": "silver",
+    "false_premise_question": "What color is the car parked behind the house?",
+    "negation_answer": "There is no car parked behind the house.",
+    "reason": "The car is not parked behind the house; it is parked in front of it.",
+    "change_type": "relation"
+  }
+]

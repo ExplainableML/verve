@@ -60,7 +60,7 @@ and both modes:
 | `MODE` | Reward | Prompt |
 |---|---|---|
 | `plain` | `examples/reward_function/perception_multinode.py` | `examples/format_prompt/perception.jinja` |
-| `opsv` | `examples/reward_function/perception_verify.py` | `examples/format_prompt/perception_verify2_1.jinja` |
+| `opsv` | `examples/reward_function/perception_verify.py` | `examples/format_prompt/perception_opsv.jinja` |
 
 ### Setup
 
@@ -104,6 +104,13 @@ python scripts/model_merger.py --local_dir verl_exp/<run>/global_step_<N>/actor
 ```
 
 For Qwen3.5, also run `python scripts/fix_qwen35_merged_keys.py --hf_dir <...>/actor/huggingface` afterwards.
+
+## Training data construction
+
+[`data_construction/`](data_construction) holds the pipeline that builds VERVE-Data from the ZwZ-RL training
+set: dense captioning, the propose-verify loop that writes the false-premise questions, the ground-truth
+annotation (answers and golden verification Q&As) and the final 2:1 training set. See its
+[README](data_construction/README.md).
 
 ## Acknowledgements
 

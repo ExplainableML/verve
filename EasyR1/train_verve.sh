@@ -21,7 +21,7 @@
 #
 #   MODEL   qwen25vl | qwen3vl | qwen35 | mimo
 #   MODE    plain  (accuracy reward, perception.jinja)
-#           opsv   (verify reward, perception_verify2_1.jinja)
+#           opsv   (verify reward, perception_opsv.jinja)
 #   ANNEAL  "START END" (opsv only): retire the verification terms linearly
 #           over these steps, leaving a pure accuracy reward after END.
 #           Default: "40 80" for qwen35, off for the other backbones.
@@ -80,7 +80,7 @@ case "${MODE}" in
   opsv)
     export REWARD_FN="./examples/reward_function/perception_verify.py:compute_score"
     EXTRA_ARGS+=(
-      data.format_prompt=./examples/format_prompt/perception_verify2_1.jinja
+      data.format_prompt=./examples/format_prompt/perception_opsv.jinja
       worker.reward.reward_function_kwargs.reward_shape=gated_mult
       worker.reward.reward_function_kwargs.alpha=0.5
       worker.reward.reward_function_kwargs.w_fmt=0.1
